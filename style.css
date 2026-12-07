@@ -1,0 +1,142 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, #392e75 0%, #15101f 55%, #030205 100%);
+  font-family: Georgia, serif;
+  color: white;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#intro {
+  z-index: 2;
+}
+
+#startButton {
+  position: relative;
+  padding: 17px 48px;
+  min-width: 190px;
+  border: 1px solid #e9c9d9;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #f4dce8, #c99bb5);
+  color: #241522;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #d99abb55;
+  transition: 0.3s ease;
+}
+
+#startButton:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 40px #e9b4d888;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#messageScreen {
+  z-index: 3;
+  background: transparent;
+}
+
+#message {
+  position: relative;
+  z-index: 5;
+  width: 85%;
+  max-width: 700px;
+  text-align: center;
+  font-size: clamp(25px, 5vw, 42px);
+  line-height: 1.7;
+  letter-spacing: 1px;
+  text-shadow: 0 0 20px #e8b5d5;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+#flowers {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.falling-flower {
+  position: absolute;
+  top: -60px;
+  animation: fall linear forwards;
+  will-change: transform;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+  }
+  100% {
+    transform: translateY(115vh) rotate(360deg);
+  }
+}
+
+@media (max-width: 500px) {
+  #startButton {
+    min-width: 180px;
+    padding: 16px 35px;
+  }
+}
+#bouquetScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: radial-gradient(circle, #24152b, #050308 75%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+#bouquetScreen.hidden {
+  display: none !important;
+}
+
+.bouquet {
+  width: min(90vw, 480px);
+  height: auto;
+  animation: bouquetAppear 2s ease both;
+  filter: drop-shadow(0 0 25px #e8c3d855);
+}
+
+.final-message {
+  color: #f4dce8;
+  font-size: 22px;
+  text-align: center;
+  letter-spacing: 2px;
+  animation: bouquetAppear 2s ease both;
+}
+
+@keyframes bouquetAppear {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
